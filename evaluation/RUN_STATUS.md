@@ -59,3 +59,13 @@ WindowsでCodex CLIがPATHから呼べない場合は、`evaluation/README.md` �
 - **未判定**：Plainwiseが強い一般指示より読者の理解・発見を改善するか。144回答の生成成功を「品質実証」と呼ばない
 - 次工程：全回答の事実・計算・因果を `accuracy_guard` と照合し、盲検で読者評価を収集。強い一般指示との差が実証できない場合は改稿し、新規ホールドアウトで再評価する
 
+
+## 2026-11-15：実行環境の再接続待ち
+
+- WindowsローカルMCPセッション `zenn` の情報取得は成功したものの、実行時に `session zenn is not running; run local-mcp start` が返された
+- `git pull --ff-only`、`python -m unittest evaluation.test_benchmark evaluation.test_reader_forms -v`、`git status`、`git log` を順に試行したが、いずれも実行環境への接続で失敗。テスト成功・失敗は新たに判定していない
+- GitHub APIから作業ブランチの評価手順・実行記録を確認。前回の144回答生成完了という記録は残っているが、`evaluation/results/aha_v1_raw.json`、盲検資料、評価フォームはGitHub上にはなく、ローカルに保持されているため今回は内容の監査ができない
+- 実回答の正確性の全件確認と人間の盲検評価は引き続き未実施。強い一般指示への優位性は未証明
+- GitHubの `main` にはマージせず、結果・採点・完成を捏造しない
+
+**再開条件**：Windowsホスト側で `local-mcp start` により `zenn` セッションが実行可能になったら、ローカルの未コミット成果物を保全してから同期・テスト・全144回答の正確性監査を再開する。人間の盲検評価を経ない限り、効果実証を宣言しない。
