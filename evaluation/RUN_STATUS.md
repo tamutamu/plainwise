@@ -69,3 +69,13 @@ WindowsでCodex CLIがPATHから呼べない場合は、`evaluation/README.md` �
 - GitHubの `main` にはマージせず、結果・採点・完成を捏造しない
 
 **再開条件**：Windowsホスト側で `local-mcp start` により `zenn` セッションが実行可能になったら、ローカルの未コミット成果物を保全してから同期・テスト・全144回答の正確性監査を再開する。人間の盲検評価を経ない限り、効果実証を宣言しない。
+
+
+## 2026-11-18：Windowsセッション再接続待ち
+
+- `mcp__localmcpwin__session_info(session_id=zenn)` は作業ディレクトリの情報を返したが、同セッションで `git pull --ff-only` を実行すると `session zenn is not running; run local-mcp start`（os error 2）で停止
+- `git pull` が実行できなかったため、指定のユニットテスト・`_run_local.py`・Codex利用枠確認・回答の正確性監査・盲検票の再生成は**今回未実施**。実行済みと記録しない
+- GitHub APIから本記録と `evaluation/README.md` を確認。2026-11-14の144回答生成記録は存在するが、回答原本と評価票はローカル保管で今回の監査対象として取得できない
+- 完成・強い一般指示への優位性・人間の「なるほど」効果は未判定。`main` へのマージなし
+
+**再開時**：Windowsホストで `local-mcp start` を実行して `zenn` セッションを復旧し、未コミット成果物を保全してから `git pull --ff-only`、`python -m unittest evaluation.test_benchmark evaluation.test_reader_forms`、144回答の全件監査、盲検評価へ進む。
